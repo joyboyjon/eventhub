@@ -1,6 +1,6 @@
 -- EventHub: structura bazei de date
 -- Ruleaza acest fisier primul. Sterge si recreeaza toate tabelele.
-
+SET NAMES utf8mb4;
 CREATE DATABASE IF NOT EXISTS eventhub CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE eventhub;
 
