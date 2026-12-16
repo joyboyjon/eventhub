@@ -172,12 +172,17 @@ a {
     font-size: 0.9rem;
 }
 
-.radio-option {
+.form-group .radio-option {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     margin-right: 20px;
     font-weight: 400;
+}
+
+.form-group input[type="radio"] {
+    width: auto;
+    margin: 0;
 }
 
 /* Pagini */

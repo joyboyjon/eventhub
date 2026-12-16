@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Core;
 
+use App\Controllers\AuthController;
 use App\Controllers\HomeController;
 use App\Exceptions\ForbiddenException;
 use App\Exceptions\NotFoundException;
@@ -17,6 +18,7 @@ class Router
 {
     private const CONTROLLERS = [
         'home' => HomeController::class,
+        'auth' => AuthController::class,
     ];
 
     public function dispatch(string $controllerName, string $actionName): void
