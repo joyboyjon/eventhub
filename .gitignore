@@ -1,0 +1,16 @@
+# Dependente instalate de Composer
+/vendor/
+
+# Pozele încarcate de utilizatori
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Fisiere generate de PHPUnit
+.phpunit.cache/
+.phpunit.result.cache
+
+# Fisiere de editor / sistem
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
