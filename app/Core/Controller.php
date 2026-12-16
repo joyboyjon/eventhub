@@ -50,6 +50,16 @@ abstract class Controller
         return $trim ? trim($value) : $value;
     }
 
+        /**
+     * Un numar intreg din URL (ex: ?id=5). Returneaza 0 daca lipseste sau e invalid.
+     */
+    protected function queryInt(string $key): int
+    {
+        $value = $_GET[$key] ?? '';
+
+        return is_string($value) && ctype_digit($value) ? (int) $value : 0;
+    }
+
     protected function requireLogin(): array
     {
         $user = Session::user();

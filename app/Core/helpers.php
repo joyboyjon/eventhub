@@ -50,3 +50,38 @@ function role_label(string $role): string
         default => 'Participant',
     };
 }
+
+
+/**
+ * Data in format romanesc: 24.12.2026, 19:30
+ */
+function format_date(string $dateTime): string
+{
+    return date('d.m.Y, H:i', strtotime($dateTime));
+}
+
+function format_price(string|float $price): string
+{
+    if ((float) $price === 0.0) {
+        return 'Gratuit';
+    }
+
+    return number_format((float) $price, 2, ',', '.') . ' lei';
+}
+
+function status_label(string $status): string
+{
+    return match ($status) {
+        'approved' => 'Aprobat',
+        'rejected' => 'Respins',
+        default => 'În așteptare',
+    };
+}
+
+/**
+ * Cate locuri mai sunt libere la un eveniment.
+ */
+function seats_left(array $event): int
+{
+    return max(0, (int) $event['capacity'] - (int) $event['tickets_sold']);
+}

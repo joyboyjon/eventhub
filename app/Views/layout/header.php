@@ -13,6 +13,15 @@
 
         <nav class="main-nav">
             <a href="<?= e(url('home')) ?>">Acasă</a>
+                        <a href="<?= e(url('events')) ?>">Evenimente</a>
+
+            <?php if ($currentUser !== null && $currentUser['role'] === 'organizer'): ?>
+                <a href="<?= e(url('events', 'mine')) ?>">Evenimentele mele</a>
+            <?php endif; ?>
+
+            <?php if ($currentUser !== null && $currentUser['role'] === 'admin'): ?>
+                <a href="<?= e(url('admin', 'pending')) ?>">Aprobări</a>
+            <?php endif; ?>
 
             <?php if ($currentUser === null): ?>
                 <a href="<?= e(url('auth', 'login')) ?>">Autentificare</a>
