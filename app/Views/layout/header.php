@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= e($title ?? 'EventHub') ?> | EventHub</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="<?= e(url('home')) ?>" class="logo">Event<span>Hub</span></a>
+
+        <nav class="main-nav">
+            <a href="<?= e(url('home')) ?>">Acasă</a>
+
+            <?php if ($currentUser === null): ?>
+                <a href="<?= e(url('auth', 'login')) ?>">Autentificare</a>
+                <a href="<?= e(url('auth', 'register')) ?>" class="btn btn-small">Creează cont</a>
+            <?php else: ?>
+                <span class="nav-user">
+                    <?= e($currentUser['name']) ?>
+                    <span class="badge"><?= e(role_label($currentUser['role'])) ?></span>
+                </span>
+                <form action="<?= e(url('auth', 'logout')) ?>" method="post" class="inline-form">
+                    <?= csrf_field() ?>
+                    <button type="submit" class="btn-link">Ieșire</button>
+                </form>
+            <?php endif; ?>
+        </nav>
+    </div>
+</header>
+
+<main class="container page">
+    <?php if ($flash !== null): ?>
+        <div class="alert alert-<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div>
+    <?php endif; ?>
