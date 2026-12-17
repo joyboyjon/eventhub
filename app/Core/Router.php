@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Core;
 
+use App\Controllers\AdminController;
 use App\Controllers\AuthController;
 use App\Controllers\EventController;
 use App\Controllers\HomeController;
@@ -21,6 +22,7 @@ class Router
         'home' => HomeController::class,
         'auth' => AuthController::class,
         'events' => EventController::class,
+        'admin' => AdminController::class,
     ];
 
     public function dispatch(string $controllerName, string $actionName): void
