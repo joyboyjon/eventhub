@@ -1,0 +1,211 @@
+/*
+ * EventHub - adaptarea paginilor pentru tablete si telefoane.
+ * main.css descrie aspectul pe desktop; aici suprascriem doar ce se schimba pe ecrane mici.
+ */
+
+/* Butonul de meniu exista in pagina, dar apare doar pe ecrane mici */
+.menu-toggle {
+    display: none;
+    padding: 4px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: #fff;
+    color: var(--color-text);
+    font-size: 1.4rem;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+/* ===== Tablete (sub 900px) ===== */
+@media (max-width: 900px) {
+    /* Meniul devine o lista verticala, deschisa din butonul de meniu */
+    .site-header {
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 64px;
+        right: 0;
+        left: 0;
+        z-index: 20;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 16px;
+        border-bottom: 1px solid var(--color-border);
+        background-color: #fff;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .main-nav.is-open {
+        display: flex;
+    }
+
+    .main-nav > a,
+    .main-nav .nav-user,
+    .main-nav .inline-form {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .main-nav .btn {
+        margin-top: 12px;
+        text-align: center;
+    }
+
+    .main-nav .btn-link {
+        padding: 0;
+    }
+
+    /* Continutul */
+    .event-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .event-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .carousel {
+        height: 360px;
+    }
+
+    .carousel-caption h2 {
+        font-size: 1.6rem;
+    }
+}
+
+/* ===== Telefoane (sub 600px) ===== */
+@media (max-width: 600px) {
+    .page {
+        padding-top: 20px;
+    }
+
+    .event-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 24px 0;
+    }
+
+    .hero h1,
+    .page-header h1,
+    .event-detail-main h1,
+    .ticket-main h1 {
+        font-size: 1.6rem;
+        line-height: 1.25;
+    }
+
+    .page-header-row,
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    /* Caruselul: mai scund, fara sageti (se navigheaza din puncte) */
+    .carousel {
+        height: 320px;
+        margin-bottom: 32px;
+    }
+
+    .carousel-caption {
+        padding: 48px 20px 52px;
+    }
+
+    .carousel-caption h2 {
+        font-size: 1.3rem;
+    }
+
+    .carousel-caption p {
+        font-size: 0.9rem;
+    }
+
+    .carousel-arrow {
+        display: none;
+    }
+
+    .carousel-dots {
+        right: auto;
+        bottom: 20px;
+        left: 20px;
+    }
+
+    /* Formulare */
+    .auth-card,
+    .form-card {
+        padding: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        text-align: center;
+    }
+
+    .reject-form {
+        flex-direction: column;
+    }
+
+    .reject-form input {
+        min-width: 0;
+    }
+
+    /* Tabelele raman intregi si se deruleaza orizontal in .table-wrapper */
+    .table {
+        min-width: 680px;
+    }
+
+    .table td:first-child {
+        min-width: 180px;
+    }
+
+    .table th,
+    .table td {
+        padding: 10px 12px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat-value {
+        font-size: 1.2rem;
+    }
+
+    /* Biletul: cotorul trece sub continut */
+    .ticket {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-main {
+        padding: 20px;
+    }
+
+    .ticket-details {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-stub {
+        border-top: 2px dashed var(--color-border);
+        border-left: none;
+    }
+
+    .ticket-actions {
+        flex-direction: column-reverse;
+        gap: 12px;
+    }
+
+    .ticket-actions .btn {
+        text-align: center;
+    }
+}

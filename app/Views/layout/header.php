@@ -5,13 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($title ?? 'EventHub') ?> | EventHub</title>
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 <header class="site-header">
     <div class="container header-inner">
         <a href="<?= e(url('home')) ?>" class="logo">Event<span>Hub</span></a>
 
-        <nav class="main-nav">
+        <button type="button" class="menu-toggle" data-menu-toggle aria-label="Meniu" aria-expanded="false">&#9776;</button>
+
+        <nav class="main-nav" data-menu>
             <a href="<?= e(url('home')) ?>">Acasă</a>
             <a href="<?= e(url('events')) ?>">Evenimente</a>
 

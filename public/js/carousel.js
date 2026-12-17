@@ -66,5 +66,26 @@ document.addEventListener('DOMContentLoaded', function () {
     carousel.addEventListener('mouseenter', stopAutoplay);
     carousel.addEventListener('mouseleave', startAutoplay);
 
+    
+    // Pe telefon: glisare cu degetul la stanga sau la dreapta
+    const SWIPE_MIN_DISTANCE = 50;
+    let touchStartX = 0;
+
+    carousel.addEventListener('touchstart', function (event) {
+        touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+
+    carousel.addEventListener('touchend', function (event) {
+        const distance = event.changedTouches[0].clientX - touchStartX;
+
+        if (Math.abs(distance) < SWIPE_MIN_DISTANCE) {
+            return;
+        }
+
+        // Degetul spre stanga = urmatorul slide, spre dreapta = cel anterior
+        showSlide(distance < 0 ? current + 1 : current - 1);
+        startAutoplay();
+    }, { passive: true });
+
     startAutoplay();
 });
