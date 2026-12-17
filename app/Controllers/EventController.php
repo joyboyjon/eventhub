@@ -13,6 +13,7 @@ use App\Models\CategoryModel;
 use App\Models\EventModel;
 use App\Models\UserModel;
 use App\Services\ImageUploader;
+use App\Tickets\TicketFactory;
 use DateTime;
 
 class EventController extends Controller
@@ -52,6 +53,7 @@ class EventController extends Controller
             'title' => $event['title'],
             'event' => $event,
             'isPast' => strtotime($event['event_date']) < time(),
+            'ticketOptions' => TicketFactory::all((float) $event['base_price']),
         ]);
     }
 

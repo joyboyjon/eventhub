@@ -85,3 +85,25 @@ function seats_left(array $event): int
 {
     return max(0, (int) $event['capacity'] - (int) $event['tickets_sold']);
 }
+
+
+/**
+ * Starea unui bilet pentru afisare: active, cancelled sau past (evenimentul a trecut).
+ */
+function ticket_state(array $ticket): string
+{
+    if ($ticket['status'] === 'cancelled') {
+        return 'cancelled';
+    }
+
+    return strtotime($ticket['event_date']) < time() ? 'past' : 'active';
+}
+
+function ticket_state_label(string $state): string
+{
+    return match ($state) {
+        'cancelled' => 'Anulat',
+        'past' => 'Încheiat',
+        default => 'Activ',
+    };
+}

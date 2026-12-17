@@ -17,6 +17,8 @@
             <span class="event-card-price">de la <?= e(format_price($event['base_price'])) ?></span>
             <?php if (seats_left($event) === 0): ?>
                 <span class="seats seats-none">Sold out</span>
+            <?php elseif (seats_left($event) <= 5): ?>
+                <span class="seats seats-few">Ultimele <?= e(seats_left($event)) ?> locuri</span>
             <?php else: ?>
                 <span class="seats"><?= e(seats_left($event)) ?> locuri</span>
             <?php endif; ?>

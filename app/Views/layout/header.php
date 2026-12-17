@@ -13,7 +13,11 @@
 
         <nav class="main-nav">
             <a href="<?= e(url('home')) ?>">Acasă</a>
-                        <a href="<?= e(url('events')) ?>">Evenimente</a>
+            <a href="<?= e(url('events')) ?>">Evenimente</a>
+
+            <?php if ($currentUser !== null && $currentUser['role'] === 'participant'): ?>
+                <a href="<?= e(url('tickets', 'mine')) ?>">Biletele mele</a>
+            <?php endif; ?>
 
             <?php if ($currentUser !== null && $currentUser['role'] === 'organizer'): ?>
                 <a href="<?= e(url('events', 'mine')) ?>">Evenimentele mele</a>

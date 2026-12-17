@@ -26,7 +26,7 @@ INSERT INTO events (id, organizer_id, category_id, title, description, location,
         'images/demo/concert-rock.jpg', 'approved', NULL),
     (2, 2, 2, 'Workshop: introducere în fotografie',
         'Înveți bazele expunerii, compoziției și luminii naturale. Workshop practic, în grupuri mici. Adu-ți aparatul foto sau telefonul.',
-        'Casa de Cultură a Studenților', 'Cluj-Napoca', DATE_ADD(CURDATE() + INTERVAL 10 HOUR, INTERVAL 7 DAY), 20, 80.00,
+        'Casa de Cultură a Studenților', 'Cluj-Napoca', DATE_ADD(CURDATE() + INTERVAL 10 HOUR, INTERVAL 7 DAY), 3, 80.00,
         'images/demo/workshop-foto.jpg', 'approved', NULL),
     (3, 4, 3, 'Conferința Tech Future',
         'O zi întreagă de prezentări despre inteligență artificială, cloud și securitate, susținute de ingineri din companii locale și internaționale. Include pauze de networking.',
@@ -57,7 +57,11 @@ INSERT INTO events (id, organizer_id, category_id, title, description, location,
         'Club Central', 'Constanța', DATE_ADD(CURDATE() + INTERVAL 22 HOUR, INTERVAL 30 DAY), 100, 50.00,
         'images/demo/concert-rock.jpg', 'rejected', 'Descrierea este prea vagă. Adaugă programul și artiștii.');
 
--- Evenimentul 6 (jazz) are toate cele 2 locuri ocupate: demonstreaza starea "Sold out"
+-- Evenimentul 6 (jazz) are toate cele 2 locuri ocupate: demonstreaza starea "Sold out".
+-- Evenimentul 2 (fotografie) mai are un singur loc liber din 3.
 INSERT INTO tickets (event_id, user_id, type, price_paid, code, status) VALUES
     (6, 3, 'standard', 90.00, 'EVH-7K2M9Q', 'active'),
-    (6, 3, 'vip', 180.00, 'EVH-P4X8TB', 'active');
+    (6, 3, 'vip', 180.00, 'EVH-P4X8TB', 'active'),
+    (2, 3, 'student', 40.00, 'EVH-H3N6WD', 'active'),
+    (2, 3, 'standard', 80.00, 'EVH-R8C2LF', 'active'),
+    (1, 3, 'vip', 240.00, 'EVH-Z5Q7MA', 'cancelled');

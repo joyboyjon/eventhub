@@ -8,6 +8,7 @@ use App\Controllers\AdminController;
 use App\Controllers\AuthController;
 use App\Controllers\EventController;
 use App\Controllers\HomeController;
+use App\Controllers\TicketController;
 use App\Exceptions\ForbiddenException;
 use App\Exceptions\NotFoundException;
 use PDOException;
@@ -23,6 +24,7 @@ class Router
         'auth' => AuthController::class,
         'events' => EventController::class,
         'admin' => AdminController::class,
+        'tickets' => TicketController::class,
     ];
 
     public function dispatch(string $controllerName, string $actionName): void
