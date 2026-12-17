@@ -11,6 +11,7 @@ use App\Exceptions\InvalidImageException;
 use App\Exceptions\NotFoundException;
 use App\Models\CategoryModel;
 use App\Models\EventModel;
+use App\Models\TicketModel;
 use App\Models\UserModel;
 use App\Services\ImageUploader;
 use App\Tickets\TicketFactory;
@@ -20,6 +21,7 @@ class EventController extends Controller
 {
     private EventModel $events;
     private CategoryModel $categories;
+    private TicketModel $tickets;
     private ImageUploader $uploader;
 
     public function __construct()
@@ -27,6 +29,7 @@ class EventController extends Controller
         parent::__construct();
         $this->events = new EventModel();
         $this->categories = new CategoryModel();
+        $this->tickets = new TicketModel();
         $this->uploader = new ImageUploader(__DIR__ . '/../../public/uploads');
     }
 
@@ -67,6 +70,22 @@ class EventController extends Controller
         $this->render('events/mine', [
             'title' => 'Evenimentele mele',
             'events' => $this->events->findByOrganizer($user['id']),
+        ]);
+    }
+
+        /**
+     * Lista de participanti si vanzarile pe tipuri de bilet, pentru organizatorul evenimentului.
+     */
+    public function participants(): void
+    {
+        $event = $this->findOwnedEvent($this->queryInt('id'));
+
+        $this->render('events/participants', [
+            'title' => 'Participanți: ' . $event['title'],
+            'event' => $event,
+            'participants' => $this->tickets->findActiveByEvent($event['id']),
+            'summary' => $this->tickets->summaryByEvent($event['id']),
+            'ticketTypes' => TicketFactory::all((float) $event['base_price']),
         ]);
     }
 

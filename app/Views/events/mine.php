@@ -35,6 +35,7 @@
                         </td>
                         <td><?= e($event['tickets_sold']) ?> / <?= e($event['capacity']) ?></td>
                         <td class="table-actions">
+                            <a href="<?= e(url('events', 'participants', ['id' => $event['id']])) ?>" class="btn btn-small btn-secondary">Participanți</a>
                             <a href="<?= e(url('events', 'edit', ['id' => $event['id']])) ?>" class="btn btn-small btn-secondary">Editează</a>
                             <form action="<?= e(url('events', 'delete', ['id' => $event['id']])) ?>" method="post" class="inline-form"
                                   onsubmit="return confirm('Sigur vrei să ștergi acest eveniment?');">
