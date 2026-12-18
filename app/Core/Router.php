@@ -12,6 +12,7 @@ use App\Controllers\TicketController;
 use App\Exceptions\ForbiddenException;
 use App\Exceptions\NotFoundException;
 use PDOException;
+use Throwable;
 
 /**
  * Alege controllerul si actiunea din URL si trateaza erorile.
@@ -27,6 +28,10 @@ class Router
         'tickets' => TicketController::class,
     ];
 
+    public function __construct(private bool $debug = false)
+    {
+    }
+
     public function dispatch(string $controllerName, string $actionName): void
     {
         try {
@@ -36,8 +41,9 @@ class Router
         } catch (ForbiddenException $e) {
             $this->renderError(403, $e->getMessage());
         } catch (PDOException $e) {
-            error_log($e->getMessage());
-            $this->renderError(500, 'A apărut o problemă la baza de date. Încearcă din nou mai târziu.');
+            $this->handleUnexpectedError($e, 'A apărut o problemă la baza de date. Încearcă din nou mai târziu.');
+        } catch (Throwable $e) {
+            $this->handleUnexpectedError($e, 'A apărut o eroare neașteptată. Încearcă din nou mai târziu.');
         }
     }
 
@@ -58,6 +64,20 @@ class Router
         }
 
         $controller->$actionName();
+    }
+
+    /**
+     * Erorile neprevazute se scriu in log-ul serverului, iar utilizatorul vede o pagina 500.
+     * In modul debug le lasam sa apara complet pe ecran, ca sa le putem repara.
+     */
+    private function handleUnexpectedError(Throwable $error, string $message): void
+    {
+        if ($this->debug) {
+            throw $error;
+        }
+
+        error_log((string) $error);
+        $this->renderError(500, $message);
     }
 
     private function renderError(int $code, string $message): void

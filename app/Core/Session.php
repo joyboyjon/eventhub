@@ -15,6 +15,7 @@ class Session
             session_start([
                 'cookie_httponly' => true,
                 'cookie_samesite' => 'Lax',
+                'use_strict_mode' => true,
             ]);
         }
     }

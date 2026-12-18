@@ -9,4 +9,8 @@ return [
         'user' => 'root',
         'password' => '',
     ],
+
+    // true = erorile neasteptate apar complet pe ecran (util cat lucram la proiect).
+    // false = utilizatorul vede doar o pagina de eroare prietenoasa (pentru prezentare).
+    'debug' => true,
 ];

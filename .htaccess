@@ -1,0 +1,11 @@
+# Doar folderul public/ trebuie sa fie accesibil din browser.
+# Restul proiectului (cod, baza de date, teste, istoricul Git) este blocat cu 403.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^(app|database|tests|vendor|\.git)(/|$) - [F,L]
+    RewriteRule ^(composer\.(json|lock)|phpunit\.xml|README\.md|\.gitignore)$ - [F,L]
+
+    # Cine deschide radacina proiectului este trimis direct in public/
+    RewriteRule ^$ %{REQUEST_URI}public/ [R=302,L]
+</IfModule>
